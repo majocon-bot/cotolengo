@@ -680,6 +680,6 @@ footer a [data-lucide]{color:var(--celeste)}
   .espacio.invertido .esp-txt{order:0}
 }
 /* Salón: foto real de fondo y del exterior */
-.salon{background:linear-gradient(rgba(6,34,58,.84),rgba(6,34,58,.84)),url(../img/fotos/salon-interior.jpg) center/cover fixed}
+.salon{background:linear-gradient(rgba(6,34,58,.84),rgba(6,34,58,.84)),url(../img/fotos/salon-exterior.jpg) center/cover fixed}
 .salon-foto{margin:0 0 1rem;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);border:3px solid rgba(255,255,255,.18);aspect-ratio:16/9}
 .salon-foto img{width:100%;height:100%;object-fit:cover}
