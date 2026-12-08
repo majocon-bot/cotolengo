@@ -260,10 +260,17 @@ header.cab.scrolled{box-shadow:0 10px 30px -12px rgba(0,40,70,.25)}
 .est h3{font-size:1.05rem}
 
 /* Pestañas */
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2.5rem;background:#fff;padding:.5rem;border-radius:60px;width:max-content;max-width:100%;margin-inline:auto;box-shadow:var(--sombra)}
-.tab{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:50px;border:0;background:transparent;color:var(--gris);font-weight:700;cursor:pointer;font-family:var(--sans);font-size:.92rem;transition:.35s}
-.tab:hover{color:var(--azul)}
-.tab.activa{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(0,92,153,.6)}
+.tabs-guia{text-align:center;font-weight:700;color:var(--azul);font-size:.95rem;margin:0 0 .9rem;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.tabs-guia svg{width:18px;height:18px;animation:tabs-baja 1.6s ease-in-out infinite}
+@keyframes tabs-baja{50%{transform:translateY(4px)}}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-bottom:2.5rem;background:#fff;padding:.7rem;border-radius:60px;width:max-content;max-width:100%;margin-inline:auto;box-shadow:0 18px 44px -16px rgba(0,68,111,.35);border:1px solid var(--linea)}
+.tab{display:inline-flex;align-items:center;gap:.65rem;padding:.55rem 1.4rem .55rem .55rem;border-radius:50px;border:2px solid var(--linea);background:var(--hielo);color:var(--noche);font-weight:800;cursor:pointer;font-family:var(--sans);font-size:1.02rem;transition:transform .3s var(--ease),background .3s,border-color .3s,box-shadow .3s,color .3s}
+.tab svg{box-sizing:content-box;width:20px;height:20px;padding:.55rem;border-radius:50%;background:var(--azul);color:#fff;transition:.3s}
+.tab:hover,.tab:focus-visible{transform:translateY(-3px);border-color:var(--medio);background:#fff;box-shadow:0 12px 24px -12px rgba(0,92,153,.55)}
+.tab:hover svg{background:var(--medio);color:#fff}
+.tab.activa{background:var(--azul);border-color:var(--azul);color:#fff;box-shadow:0 12px 26px -10px rgba(0,92,153,.7)}
+.tab.activa svg{background:var(--celeste);color:var(--noche)}
+@media (prefers-reduced-motion:reduce){.tabs-guia svg{animation:none}.tab:hover{transform:none}}
 .panel{display:none}
 .panel.activo{display:block;animation:entrar .7s var(--ease)}
 @keyframes entrar{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
@@ -399,7 +406,8 @@ footer a [data-lucide]{transition:transform .3s;color:var(--celeste)}
   .g4,.cifras-g,.fila,.usos,footer .c.pie{grid-template-columns:1fr}
   .cifras{margin-top:-3.5rem}
   .tabs{border-radius:24px}
-  .tab{flex:1 1 45%;justify-content:center;padding:.7rem .6rem;font-size:.85rem}
+  .tab{flex:1 1 45%;justify-content:flex-start;padding:.4rem .7rem .4rem .4rem;font-size:.88rem;gap:.45rem}
+  .tab svg{width:16px;height:16px;padding:.45rem}
   .flechas{display:none}
   .salon,.cita-par{background-attachment:scroll}
   .visor{aspect-ratio:4/5}
