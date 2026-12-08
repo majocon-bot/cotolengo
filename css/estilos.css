@@ -462,6 +462,8 @@ a.uso p{color:#d6eaf3;font-size:.9rem;margin:.4rem 0 0}
 .banda.compacta{padding:clamp(3rem,6vw,4.5rem) 0}
 .banda.compacta h2{margin-bottom:1.6rem}
 .acento.claro,.banda .acento,.salon .acento,.cab-pag .acento{color:var(--celeste)}
+/* Palabras en cursiva de los títulos: Cormorant es pequeña de ojo, se agranda para igualar a la sans */
+:is(h1,h2,.h1) :is(em,.acento){font-size:1.3em;line-height:.85}
 .rapido{padding:2.5rem 0 5rem}
 .rapido-g{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .rapido .dato{margin:0;height:100%}
