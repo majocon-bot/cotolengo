@@ -61,14 +61,29 @@
   // Visita virtual (sustituir cuando esté el vídeo)
   const btnVisita=$('#btnVisita'); if(btnVisita) btnVisita.onclick=()=>aviso('La visita virtual estará disponible muy pronto.');
 
-  // Formularios → abren el correo del visitante
-  const mailto=(d,a,c)=>location.href='mailto:'+d+'?subject='+encodeURIComponent(a)+'&body='+encodeURIComponent(c);
+  // Formularios → se envían a Google Forms (las respuestas llegan a la cuenta del Cottolengo)
   const fC=$('#formContacto');
   if(fC){
     const motivo=new URLSearchParams(location.search).get('motivo');
-    if(motivo) $('#cMotivo').value=motivo;
-    fC.onsubmit=e=>{e.preventDefault();mailto(CORREO,'Web – '+$('#cMotivo').value,'Nombre: '+$('#cNombre').value+'\nCorreo: '+$('#cCorreo').value+'\n\n'+$('#cMensaje').value);aviso('Abriendo tu correo para enviar el mensaje…')};
+    if(motivo){const sel=$('#cMotivo');if([...sel.options].some(o=>o.value===motivo))sel.value=motivo}
   }
+  document.querySelectorAll('form[data-gform]').forEach(f=>{
+    const est=f.querySelector('.gf-estado'), btn=f.querySelector('[type=submit]');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!f.checkValidity()){f.reportValidity();return}
+      const datos=new URLSearchParams();
+      new FormData(f).forEach((v,n)=>{if(n.startsWith('entry.')&&String(v).trim()!=='')datos.append(n,v)});
+      btn.disabled=true; est.className='gf-estado'; est.textContent='Enviando…';
+      try{
+        await fetch(f.dataset.gform,{method:'POST',mode:'no-cors',body:datos});
+        f.reset(); est.className='gf-estado ok'; est.textContent='¡Gracias! Recibimos tu mensaje y nos pondremos en contacto con vos.';
+        aviso('Mensaje enviado. ¡Gracias!');
+      }catch(err){
+        est.className='gf-estado error'; est.textContent='No pudimos enviar el formulario. Probá de nuevo o escribinos a '+CORREO+'.';
+      }finally{btn.disabled=false}
+    });
+  });
 })();
 
 // Visor de fotos de la galería

@@ -74,14 +74,19 @@
       </div>
       <div class="caja rv der">
         <h3 class="grande">Escribinos</h3>
-        <form id="formContacto">
+        <form id="formContacto" data-gform="https://docs.google.com/forms/d/e/1FAIpQLScsMXAS1MpNq5AK-MtbY5CicANkrAIdaS_ERTkozV9hg1SJng/formResponse" novalidate>
           <div class="fila">
-            <div><label for="cNombre">Nombre</label><div class="campo"><i data-lucide="user"></i><input id="cNombre" required></div></div>
-            <div><label for="cCorreo">Correo</label><div class="campo"><i data-lucide="mail"></i><input id="cCorreo" type="email" required></div></div>
+            <div><label for="cNombre">Nombre y apellido</label><div class="campo"><i data-lucide="user"></i><input id="cNombre" name="entry.120131094" autocomplete="name" required></div></div>
+            <div><label for="cCorreo">Correo electrónico</label><div class="campo"><i data-lucide="mail"></i><input id="cCorreo" name="entry.267939008" type="email" autocomplete="email" required></div></div>
           </div>
-          <div><label for="cMotivo">Motivo</label><div class="campo"><i data-lucide="list"></i><select id="cMotivo"><option>Consulta general</option><option>Padrinos y Madrinas</option><option>Donaciones</option><option>Voluntariado</option><option>Empresas / RSE</option><option>Admisiones</option><option>Alquiler de salón</option></select></div></div>
-          <div><label for="cMensaje">Mensaje</label><textarea id="cMensaje" required></textarea></div>
+          <div class="fila">
+            <div><label for="cTel">Teléfono (opcional)</label><div class="campo"><i data-lucide="phone"></i><input id="cTel" name="entry.494641596" type="tel" autocomplete="tel"></div></div>
+            <div><label for="cMotivo">Motivo</label><div class="campo"><i data-lucide="list"></i><select id="cMotivo" name="entry.1843876410" required><option>Información general</option><option>Solicitud de ingreso</option><option>Colaborar</option><option>Voluntariado</option><option>Trabajo o prácticas</option><option>Prensa</option><option>Otro</option></select></div></div>
+          </div>
+          <div><label for="cMensaje">Mensaje</label><textarea id="cMensaje" name="entry.1930871061" required></textarea></div>
+          <label class="check" style="font-weight:500;font-size:.88rem"><input type="checkbox" name="entry.1509387819" value="Acepto" required> Acepto que el Cottolengo use mis datos solo para responder a mi mensaje.</label>
           <button class="btn btn-1" type="submit" style="justify-self:start"><i data-lucide="send"></i> Enviar mensaje</button>
+          <p class="gf-estado" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>

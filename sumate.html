@@ -91,11 +91,43 @@
           <h3>¿Cómo hacerte Padrino o Madrina?</h3>
           <ol class="pasos">
             <li><div><strong>Elegí tu aporte mensual:</strong> definí el monto a tu alcance mediante débito automático o transferencia bancaria programada.</div></li>
-            <li><div><strong>Completá tu adhesión:</strong> escribinos por correo o WhatsApp con tus datos para registrarte en el Programa de Padrinos y Madrinas.</div></li>
+            <li><div><strong>Completá tu adhesión:</strong> llená el formulario de más abajo con tus datos para registrarte en el Programa de Padrinos y Madrinas.</div></li>
             <li><div><strong>Recibí novedades de la casa:</strong> te compartimos noticias, actividades y mejoras logradas gracias a tu acompañamiento.</div></li>
           </ol>
           <div class="contacto"><div class="ico"><i data-lucide="mail"></i></div><div>Contacto Padrinos y Madrinas<br><a href="mailto:cottolengoriocuarto@consolacion.org?subject=Quiero%20ser%20Padrino%20/%20Madrina"><strong>cottolengoriocuarto@consolacion.org</strong></a></div></div>
         </div>
+      </div>
+
+      <div class="caja" id="adhesion" style="margin-top:1.5rem">
+        <h3 class="grande">Quiero ser Padrino o Madrina</h3>
+        <p style="color:var(--gris)">Completá tus datos y nos pondremos en contacto con vos para coordinar tu aporte.</p>
+        <form id="formPadrino" data-gform="https://docs.google.com/forms/d/e/1FAIpQLSfWzXsuvEth8QKpFSpVfrPwpp-mxIBHzi2hLdxyPPxhTWCOSQ/formResponse" novalidate style="margin-top:1.2rem">
+          <div class="fila">
+            <div><label for="pNombre">Nombre y apellido</label><div class="campo"><i data-lucide="user"></i><input id="pNombre" name="entry.523969983" autocomplete="name" required></div></div>
+            <div><label for="pCorreo">Correo electrónico</label><div class="campo"><i data-lucide="mail"></i><input id="pCorreo" name="entry.1702361302" type="email" autocomplete="email" required></div></div>
+          </div>
+          <div class="fila">
+            <div><label for="pTel">Teléfono</label><div class="campo"><i data-lucide="phone"></i><input id="pTel" name="entry.1974385863" type="tel" autocomplete="tel" required></div></div>
+            <div><label for="pMonto">Monto mensual que te gustaría aportar (opcional)</label><div class="campo"><i data-lucide="hand-coins"></i><input id="pMonto" name="entry.2010306314" inputmode="numeric"></div></div>
+          </div>
+          <fieldset class="gf-grupo"><legend>Quiero ser</legend>
+            <label class="check"><input type="radio" name="entry.1138055244" value="Padrino" required> Padrino</label>
+            <label class="check"><input type="radio" name="entry.1138055244" value="Madrina"> Madrina</label>
+          </fieldset>
+          <fieldset class="gf-grupo"><legend>Forma de aporte preferida</legend>
+            <label class="check"><input type="radio" name="entry.253834815" value="Débito automático" required> Débito automático</label>
+            <label class="check"><input type="radio" name="entry.253834815" value="Transferencia bancaria programada"> Transferencia bancaria programada</label>
+            <label class="check"><input type="radio" name="entry.253834815" value="Quiero que me contacten para acordarlo"> Quiero que me contacten para acordarlo</label>
+          </fieldset>
+          <fieldset class="gf-grupo"><legend>¿Querés recibir novedades de la casa? (opcional)</legend>
+            <label class="check"><input type="radio" name="entry.857696374" value="Sí"> Sí</label>
+            <label class="check"><input type="radio" name="entry.857696374" value="No"> No</label>
+          </fieldset>
+          <div><label for="pMensaje">Mensaje o comentario (opcional)</label><textarea id="pMensaje" name="entry.1304407796"></textarea></div>
+          <label class="check" style="font-weight:500;font-size:.88rem"><input type="checkbox" name="entry.1725861702" value="Acepto" required> Acepto que el Cottolengo use mis datos solo para gestionar mi adhesión como Padrino o Madrina.</label>
+          <button class="btn btn-1" type="submit" style="justify-self:start"><i data-lucide="send"></i> Enviar adhesión</button>
+          <p class="gf-estado" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
 

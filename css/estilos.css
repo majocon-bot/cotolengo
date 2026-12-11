@@ -320,6 +320,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--azul);box-s
 textarea{min-height:130px;resize:vertical}
 .check{display:flex;gap:.6rem;align-items:center;font-weight:600;cursor:pointer}
 .check input{width:20px;height:20px;accent-color:var(--azul)}
+.gf-grupo{border:0;padding:0;margin:0;display:grid;gap:.5rem}
+.gf-grupo legend{font-size:.85rem;font-weight:700;color:var(--noche);margin-bottom:.4rem;padding:0}
+.gf-grupo .check{font-weight:500}
+.gf-estado{margin:0;font-size:.92rem;font-weight:600;min-height:1.2em}
+.gf-estado.ok{color:#1a7f4b}
+.gf-estado.error{color:#b3261e}
 .nota{font-size:.82rem;color:var(--gris);display:flex;gap:.4rem;align-items:center}
 
 /* Salón */
