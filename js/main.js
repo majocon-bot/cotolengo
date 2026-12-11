@@ -69,11 +69,6 @@
     if(motivo) $('#cMotivo').value=motivo;
     fC.onsubmit=e=>{e.preventDefault();mailto(CORREO,'Web – '+$('#cMotivo').value,'Nombre: '+$('#cNombre').value+'\nCorreo: '+$('#cCorreo').value+'\n\n'+$('#cMensaje').value);aviso('Abriendo tu correo para enviar el mensaje…')};
   }
-  const fE=$('#formEtico'), anon=$('#anonimo');
-  if(fE&&anon){
-    anon.onchange=()=>$('#datosEtico').style.display=anon.checked?'none':'';
-    fE.onsubmit=e=>{e.preventDefault();const q=anon.checked?'Comunicación ANÓNIMA':'Nombre: '+$('#eNombre').value+'\nCorreo: '+$('#eCorreo').value;mailto(CORREO_DIR,'Canal Ético – '+$('#eTipo').value,q+'\n\n'+$('#eMensaje').value);aviso('Abriendo tu correo para enviar la comunicación…')};
-  }
 })();
 
 // Visor de fotos de la galería
