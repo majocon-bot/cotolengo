@@ -20,10 +20,12 @@
 
   // Menú móvil
   const hamb=$('#hamb'), menu=$('#menu'), velo=$('#velo');
-  function menuToggle(f){const a=menu.classList.toggle('abierto',f);hamb.classList.toggle('abierto',a);velo.classList.toggle('ver',a);hamb.setAttribute('aria-expanded',a)}
+  function menuToggle(f){const a=menu.classList.toggle('abierto',f);hamb.classList.toggle('abierto',a);velo.classList.toggle('ver',a);hamb.setAttribute('aria-expanded',a);hamb.setAttribute('aria-label',a?'Cerrar menú':'Abrir menú');document.body.classList.toggle('menu-abierto',a)}
   if(hamb&&menu&&velo){
     hamb.onclick=()=>menuToggle(); velo.onclick=()=>menuToggle(false);
     $$('#menu a').forEach(a=>a.addEventListener('click',()=>menuToggle(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('abierto')){menuToggle(false);hamb.focus()}});
+    matchMedia('(min-width:1241px)').addEventListener('change',e=>{if(e.matches)menuToggle(false)});
   }
 
   // Revelar al hacer scroll
