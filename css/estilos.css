@@ -736,3 +736,13 @@ footer a [data-lucide]{color:var(--celeste)}
   body.menu-abierto{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.menu,.menu li{transition:none!important}}
+
+/* ===== Aliados ===== */
+.aliados{background:#fff;padding:clamp(3rem,6vw,4.5rem) 0;text-align:center}
+.aliados h2{margin-bottom:.4rem}
+.al-sub{color:var(--gris);margin:0 0 1.8rem}
+.al-logos{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:clamp(1.5rem,6vw,4.5rem);flex-wrap:wrap}
+.al-logo{display:block;width:clamp(130px,30vw,180px);filter:grayscale(1);opacity:.75;transition:filter .35s,opacity .35s,transform .35s var(--ease)}
+.al-logo img{width:100%;height:auto;display:block}
+a.al-logo:hover,a.al-logo:focus-visible,.al-logos li:hover .al-logo{filter:none;opacity:1;transform:translateY(-3px) scale(1.04)}
+@media (hover:none){.al-logo{filter:none;opacity:1}}
