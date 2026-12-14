@@ -60,8 +60,19 @@
   // Copiar alias
   $$('[data-copiar]').forEach(b=>b.onclick=()=>{const v=b.dataset.copiar;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>aviso('Alias copiado: '+v)).catch(()=>aviso('Alias: '+v))});
 
-  // Visita virtual (sustituir cuando esté el vídeo)
-  const btnVisita=$('#btnVisita'); if(btnVisita) btnVisita.onclick=()=>aviso('La visita virtual estará disponible muy pronto.');
+  // Visita virtual: el vídeo de YouTube solo se carga al pulsar (sin cookies hasta entonces)
+  const btnVisita=$('#btnVisita');
+  if(btnVisita) btnVisita.onclick=()=>{
+    const v=btnVisita.closest('.visor');
+    v.classList.add('reproduciendo');
+    v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/x7-MBwFae8c?autoplay=1&rel=0" title="Visita virtual del Pequeño Cottolengo Don Orione" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  };
+
+  // Vídeos de YouTube que solo se cargan al pulsar (modo sin cookies)
+  $$('.yt-play').forEach(b=>b.addEventListener('click',()=>{
+    const w=b.parentElement;
+    w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0" title="'+(b.dataset.titulo||'Vídeo')+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }));
 
   // Formularios → se envían a Google Forms (las respuestas llegan a la cuenta del Cottolengo)
   const fC=$('#formContacto');
