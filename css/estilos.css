@@ -790,3 +790,30 @@ a.al-logo:hover,a.al-logo:focus-visible,.al-logos li:hover .al-logo{filter:none;
 .al-sub{margin-bottom:2.8rem}
 
 .al-logo.corto{width:clamp(88px,18vw,116px)}
+
+/* Páginas amigas (segunda fila, logos más pequeños) */
+.amigas{margin-top:2.6rem;padding-top:1.8rem;border-top:1px solid var(--linea)}
+.am-titulo{margin:0 0 1.4rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.am-logos{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:clamp(1.6rem,5vw,3.4rem);flex-wrap:wrap}
+.am-logos li{position:relative}
+.am-logo{display:block;filter:grayscale(1);opacity:.75;transition:filter .35s,opacity .35s,transform .35s var(--ease)}
+.am-logo img{display:block;width:auto}
+.am-vol img{height:96px}
+.am-edu img{height:52px}
+.am-mov img{height:58px}
+a.am-logo:hover,a.am-logo:focus-visible{filter:none;opacity:1;transform:translateY(-3px) scale(1.05)}
+@media (hover:none){.am-logo{filter:none;opacity:1}}
+@media (max-width:600px){.am-vol img{height:72px}.am-edu img{height:40px}.am-mov img{height:46px}}
+.am-logos li[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);background:var(--noche);color:#fff;font-size:.82rem;font-weight:600;line-height:1.3;text-align:center;white-space:nowrap;padding:.45rem .8rem;border-radius:10px;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);z-index:5}
+.am-logos li[data-tip]::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,6px);border:6px solid transparent;border-top-color:var(--noche);border-bottom:0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);z-index:5}
+.am-logos li[data-tip]:hover::after,.am-logos li[data-tip]:hover::before,.am-logos li[data-tip]:focus-within::after,.am-logos li[data-tip]:focus-within::before{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.am-logos li[data-tip]::after,.am-logos li[data-tip]::before{display:none}}
+
+/* Aliados + páginas amigas: una sola tarjeta con dos niveles */
+.al-tarjeta{max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--linea);border-radius:28px;box-shadow:var(--sombra)}
+.al-top{padding:2rem 1.5rem 2.4rem}
+.al-etiqueta{margin-bottom:2.6rem}
+.al-tarjeta .amigas{margin:0;padding:1.7rem 1.5rem 2rem;border-top:1px solid var(--linea);background:var(--hielo);border-radius:0 0 27px 27px}
+.al-tarjeta .am-titulo{color:var(--azul)}
+.aliados h2{margin-bottom:1.8rem}
+@media (max-width:600px){.al-top{padding:1.6rem 1rem 1.8rem}.al-tarjeta .amigas{padding:1.4rem 1rem 1.6rem}.al-etiqueta{margin-bottom:1.8rem}}
