@@ -778,3 +778,15 @@ a.al-logo:hover,a.al-logo:focus-visible,.al-logos li:hover .al-logo{filter:none;
 @media (max-width:600px){.foto-video .play{width:72px;height:72px;margin:-36px 0 0 -36px}}
 
 .al-logo.ancho{width:clamp(200px,44vw,290px)}
+
+/* Aliados: tercer logo y etiqueta al pasar el ratón */
+.al-logo.corto{width:clamp(105px,22vw,140px)}
+.al-logos li{position:relative}
+.al-logos li[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);background:var(--noche);color:#fff;font-size:.85rem;font-weight:600;line-height:1.3;text-align:center;white-space:nowrap;padding:.5rem .85rem;border-radius:10px;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);z-index:5}
+.al-logos li[data-tip]::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,6px);border:6px solid transparent;border-top-color:var(--noche);border-bottom:0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);z-index:5}
+.al-logos li[data-tip]:hover::after,.al-logos li[data-tip]:hover::before,.al-logos li[data-tip]:focus-within::after,.al-logos li[data-tip]:focus-within::before{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.al-logos li[data-tip]::after,.al-logos li[data-tip]::before{display:none}}
+
+.al-sub{margin-bottom:2.8rem}
+
+.al-logo.corto{width:clamp(88px,18vw,116px);filter:none;opacity:1}
