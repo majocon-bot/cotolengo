@@ -527,10 +527,12 @@ footer a [data-lucide]{color:var(--celeste)}
 .redes a[aria-label="Instagram"]{background:#C13584}
 .redes a[aria-label="Facebook"]{background:#1877F2}
 .redes a[aria-label="Correo"]{background:var(--celeste);color:var(--noche)}
+.redes a[aria-label="YouTube"]{background:#FF0000}
 .redes a [data-lucide]{color:inherit;width:20px;height:20px}
 .redes a:hover{background:#fff;transform:translateY(-4px)}
 .redes a[aria-label="Instagram"]:hover{color:#C13584}
 .redes a[aria-label="Facebook"]:hover{color:#1877F2}
+.redes a[aria-label="YouTube"]:hover{color:#FF0000}
 .redes a[aria-label="Correo"]:hover{color:var(--azul)}
 
 /* =========================================================
