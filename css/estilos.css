@@ -817,3 +817,16 @@ a.am-logo:hover,a.am-logo:focus-visible{filter:none;opacity:1;transform:translat
 .al-tarjeta .am-titulo{color:var(--azul)}
 .aliados h2{margin-bottom:1.8rem}
 @media (max-width:600px){.al-top{padding:1.6rem 1rem 1.8rem}.al-tarjeta .amigas{padding:1.4rem 1rem 1.6rem}.al-etiqueta{margin-bottom:1.8rem}}
+
+/* Ajuste de peso visual de los logos */
+.al-logo.corto{width:clamp(96px,20vw,124px)}
+.al-logo.ancho{width:clamp(170px,38vw,235px)}
+.am-vol img{height:100px;width:auto}
+.am-edu img{width:140px;height:auto}
+.am-mov img{width:150px;height:auto}
+@media (max-width:600px){
+  .am-logos{gap:1rem}
+  .am-vol img{height:78px}
+  .am-edu img{width:100px}
+  .am-mov img{width:108px}
+}
