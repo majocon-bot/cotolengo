@@ -789,4 +789,4 @@ a.al-logo:hover,a.al-logo:focus-visible,.al-logos li:hover .al-logo{filter:none;
 
 .al-sub{margin-bottom:2.8rem}
 
-.al-logo.corto{width:clamp(88px,18vw,116px);filter:none;opacity:1}
+.al-logo.corto{width:clamp(88px,18vw,116px)}
