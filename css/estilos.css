@@ -844,3 +844,19 @@ a.am-logo:hover,a.am-logo:focus-visible{filter:none;opacity:1;transform:translat
   .am-edu img{width:160px}
   .am-mov img{width:170px}
 }
+
+/* Cifras de la portada: más grandes y legibles */
+.mini-cifras.cifras-g{gap:1.4rem}
+.mini-cifras .cifra{gap:1.2rem;padding:1.9rem 1.7rem;border-radius:26px;min-height:128px}
+.mini-cifras .ic{width:68px;height:68px;border-radius:20px}
+.mini-cifras .ic [data-lucide]{width:32px;height:32px}
+.mini-cifras .num{font-size:clamp(2.2rem,3.4vw,3rem)}
+.mini-cifras .lbl{font-size:1rem;margin-top:.45rem}
+@media (max-width:1240px) and (min-width:601px){.mini-cifras .cifra{padding:1.5rem 1.3rem;gap:1rem}.mini-cifras .ic{width:58px;height:58px}.mini-cifras .num{font-size:clamp(2rem,3.4vw,2.6rem)}}
+@media (max-width:600px){
+  .mini-cifras .cifra{padding:1.2rem 1.1rem 1.3rem 1.3rem;min-height:0}
+  .mini-cifras .ic{width:48px;height:48px}
+  .mini-cifras .ic [data-lucide]{width:24px;height:24px}
+  .mini-cifras .num{font-size:2rem}
+  .mini-cifras .lbl{font-size:.88rem}
+}
