@@ -830,3 +830,15 @@ a.am-logo:hover,a.am-logo:focus-visible{filter:none;opacity:1;transform:translat
   .am-edu img{width:100px}
   .am-mov img{width:108px}
 }
+
+/* Páginas amigas: logos más grandes para que se lean */
+.am-logos{gap:1.6rem clamp(1.6rem,5vw,3.4rem)}
+.am-vol img{height:150px;width:auto}
+.am-edu img{width:230px;height:auto}
+.am-mov img{width:240px;height:auto}
+@media (max-width:600px){
+  .am-logos{gap:1.4rem 1.2rem}
+  .am-vol img{height:118px}
+  .am-edu img{width:160px}
+  .am-mov img{width:170px}
+}
