@@ -178,3 +178,24 @@
   if('IntersectionObserver' in window){new IntersectionObserver(es=>es[0].isIntersecting?arranca():parar(),{threshold:.3}).observe(cv)}else arranca();
   pinta();actualizaPausa();
 })();
+
+/* Donar: montos y enlaces de pago.
+   Cuando existan los links de Mercado Pago, pegarlos aquí (uno por importe).
+   Mientras estén vacíos, "Donar ahora" lleva a la transferencia por alias. */
+(function(){
+  const f=document.getElementById('formDonar'); if(!f) return;
+  const LINKS={ unica:{5000:'',10000:'',20000:'',50000:'',100000:'',otro:''}, mensual:'' };
+  const est=document.getElementById('donEstado'), otro=document.getElementById('donOtro'), inp=document.getElementById('donOtroInput');
+  const fmt=n=>'$'+Number(n).toLocaleString('es-AR');
+  f.addEventListener('change',()=>{otro.hidden=f.monto.value!=='otro';if(!otro.hidden)inp.focus();est.textContent=''});
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const m=f.monto.value, freq=f.freq.value;
+    let monto=m;
+    if(m==='otro'){monto=parseInt((inp.value||'').replace(/\D/g,''),10);if(!monto){est.textContent='Escribí el monto que querés donar.';inp.focus();return}}
+    const url=freq==='mensual'?LINKS.mensual:(LINKS.unica[m]||'');
+    if(url){window.open(url,'_blank','noopener');return}
+    est.textContent='Gracias. Para donar '+fmt(monto)+(freq==='mensual'?' cada mes':'')+', por ahora usá la transferencia con el alias JEFA.BRONCE.DORADO o el código QR de más abajo.';
+    document.getElementById('otras-formas').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();

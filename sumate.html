@@ -44,6 +44,7 @@
       <li><a href="admisiones.html"><i data-lucide="door-open"></i>Admisiones y Empleo</a></li>
       <li><a href="contacto.html"><i data-lucide="mail"></i>Contacto</a></li>
       <li><a href="sumate.html" class="btn btn-1" aria-current="page"><i data-lucide="hand-heart"></i>Sumate</a></li>
+      <li><a href="sumate.html#donar" class="btn btn-donar"><i data-lucide="heart"></i>Donar</a></li>
           <li class="menu-pie">
         <a href="https://wa.me/5493585168343" target="_blank" rel="noopener" class="mp-btn mp-wsp"><i data-lucide="message-circle"></i>WhatsApp 3585 16-8343</a>
         <a href="tel:+543584667787" class="mp-btn"><i data-lucide="phone"></i>(0358) 466-7787</a>
@@ -67,6 +68,75 @@
   </div>
   <svg class="ola" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#EEF8FB" d="M0,60 C240,100 480,10 720,40 C960,70 1200,20 1440,50 L1440,90 L0,90Z"/></svg>
 </section>
+<!-- ================= DONAR ================= -->
+<section class="donar" id="donar" aria-labelledby="titulo-donar">
+  <div class="c">
+    <div class="cab-sec centro rv">
+      <span class="chip"><i><i data-lucide="heart-handshake"></i></i>Donar</span>
+      <h2 id="titulo-donar">Doná <span class="acento">hoy</span></h2>
+      <p class="lead">Tu donación se convierte en cuidado integral, salud y consuelo para las personas que viven en nuestro hogar. Podés donar una sola vez o sumarte como Padrino o Madrina con un aporte mensual. Cada peso cuenta, y cada gesto sostiene esta casa.</p>
+    </div>
+
+    <div class="don-caja rv">
+      <form id="formDonar" novalidate>
+        <fieldset class="don-grupo">
+          <legend>Elegí el monto de tu donación</legend>
+          <div class="don-montos">
+            <label><input type="radio" name="monto" value="5000" checked><span>$5.000</span></label>
+            <label><input type="radio" name="monto" value="10000"><span>$10.000</span></label>
+            <label><input type="radio" name="monto" value="20000"><span>$20.000</span></label>
+            <label><input type="radio" name="monto" value="50000"><span>$50.000</span></label>
+            <label><input type="radio" name="monto" value="100000"><span>$100.000</span></label>
+            <label class="otro"><input type="radio" name="monto" value="otro"><span>Otro monto</span></label>
+          </div>
+          <div class="don-otro" id="donOtro" hidden><label for="donOtroInput">Escribí el monto que quieras donar</label><div class="campo"><i data-lucide="hand-coins"></i><input id="donOtroInput" inputmode="numeric" placeholder="Ej.: 15000" autocomplete="off"></div></div>
+        </fieldset>
+        <fieldset class="don-grupo">
+          <legend class="sr">Frecuencia</legend>
+          <div class="don-freq">
+            <label><input type="radio" name="freq" value="unica" checked><span>Donación única</span></label>
+            <label><input type="radio" name="freq" value="mensual"><span>Quiero donar todos los meses</span></label>
+          </div>
+        </fieldset>
+        <button class="btn btn-donar" type="submit"><i data-lucide="heart"></i> Donar ahora</button>
+        <p class="don-estado" id="donEstado" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <h3 class="don-sub rv" id="otras-formas">Otras formas de donar</h3>
+    <div class="don-formas">
+      <div class="don-forma rv d1">
+        <div class="ico"><i data-lucide="landmark"></i></div>
+        <h4>Por transferencia bancaria</h4>
+        <p>Alias <strong>JEFA.BRONCE.DORADO</strong><br>Titular: Pequeño Cottolengo Don Orione de las Hermanas de Nuestra Señora de la Consolación.</p>
+        <button class="btn btn-2" type="button" data-copiar="JEFA.BRONCE.DORADO"><i data-lucide="copy"></i> Copiar alias</button>
+        <p class="don-nota">Una vez hecha la transferencia, enviános el comprobante a <a href="mailto:administracion.cottolengoriocuarto@consolacion.org?subject=Comprobante%20de%20donaci%C3%B3n">administracion.cottolengoriocuarto@consolacion.org</a> y te emitimos el recibo oficial.</p>
+      </div>
+      <div class="don-forma don-qr rv d2">
+        <div class="ico"><i data-lucide="qr-code"></i></div>
+        <h4>Con el código QR del banco</h4>
+        <div class="don-qr-hueco" role="img" aria-label="Aquí irá el código QR del banco"><i data-lucide="qr-code" aria-hidden="true"></i><span>Aquí irá el QR del banco</span></div>
+        <p>Escaneá el QR con la app de tu banco o billetera virtual, comprobá que el titular sea <strong>Pequeño Cottolengo Don Orione de las Hermanas de Nuestra Señora de la Consolación</strong>, escribí el monto que quieras donar y confirmá.</p>
+        <p class="don-nota">Si estás viendo esta página desde el mismo celular, usá el alias con el botón «Copiar alias».</p>
+      </div>
+      <div class="don-forma rv d3">
+        <div class="ico"><i data-lucide="package-open"></i></div>
+        <h4>En especie</h4>
+        <p>Alimentos no perecederos, pañales para adultos, higiene personal, ropa de cama e insumos de enfermería.</p>
+        <a class="btn btn-2" href="contacto.html"><i data-lucide="message-circle"></i> Consultanos las necesidades vigentes</a>
+      </div>
+    </div>
+
+    <div class="don-fiscal rv">
+      <div class="ico sm"><i data-lucide="file-check-2"></i></div>
+      <div>
+        <h3>Comprobante y beneficios fiscales</h3>
+        <p>Emitimos recibo oficial por cada donación. Las donaciones a instituciones religiosas y de asistencia social exentas pueden deducirse del Impuesto a las Ganancias hasta el 5% de la ganancia neta del ejercicio (art. 85, inciso c, de la Ley de Impuesto a las Ganancias), siempre que el aporte se realice por transferencia o depósito a la cuenta institucional oficial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= 7. SUMATE ================= -->
 <section class="suave" id="sumate">
   <div class="c">
