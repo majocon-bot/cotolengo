@@ -869,3 +869,35 @@ a.am-logo:hover,a.am-logo:focus-visible{filter:none;opacity:1;transform:translat
   .am-res img{width:200px}
   .am-logos{gap:1.6rem clamp(1.6rem,3.4vw,2.8rem)}
 }
+
+/* ===== Carrusel: Conoce a nuestros Residentes ===== */
+.conoce{background:radial-gradient(120% 90% at 50% 0%,#0b3a5e 0%,var(--noche) 62%);color:#fff;overflow:hidden;padding-bottom:clamp(3rem,6vw,5rem)}
+.conoce h2{color:#fff}
+.conoce .acento{color:var(--celeste)}
+.conoce .lead{color:rgba(255,255,255,.82)}
+.conoce .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:var(--celeste);box-shadow:none}
+.cv{position:relative;max-width:1100px;margin:0 auto;user-select:none;touch-action:pan-y}
+.cv-pista{position:relative;height:clamp(380px,60vw,520px);perspective:1200px;cursor:grab}
+.cv-pista:active{cursor:grabbing}
+.cv-item{position:absolute;left:50%;top:0;margin:0;width:clamp(220px,28vw,320px);aspect-ratio:3/4;transform:translateX(-50%) translateX(calc(var(--o,0)*62%)) scale(calc(1 - var(--a,0)*.14)) rotateY(calc(var(--o,0)*-16deg));z-index:calc(10 - var(--a,0));opacity:calc(1 - var(--a,0)*.32);filter:brightness(calc(1 - var(--a,0)*.28));transition:transform .6s var(--ease),opacity .6s var(--ease),filter .6s var(--ease);border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65);overflow:visible}
+.cv-item img{width:100%;height:100%;object-fit:cover;border-radius:22px;border:4px solid rgba(255,255,255,.92);display:block;pointer-events:none;background:#0b3a5e}
+.cv-item figcaption{position:absolute;left:0;right:0;top:calc(100% + 1rem);text-align:center;font-weight:600;color:rgba(255,255,255,.92);font-size:1rem;opacity:0;transition:opacity .4s;pointer-events:none}
+.cv-item.act figcaption{opacity:1}
+.cv-item[hidden-s]{visibility:hidden}
+.cv-btn{position:absolute;top:calc(50% - 2rem);z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(6,34,58,.65);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,transform .25s}
+.cv-btn:hover{background:var(--azul);transform:scale(1.08)}
+.cv-btn:focus-visible,.cv-pausa:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+.cv-prev{left:clamp(.3rem,2vw,1.5rem)}.cv-next{right:clamp(.3rem,2vw,1.5rem)}
+.cv-pie{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:3.6rem}
+.cv-puntos{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.cv-puntos button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s}
+.cv-puntos button[aria-current="true"]{width:26px;border-radius:6px;background:var(--celeste)}
+.cv-puntos button:focus-visible{outline:2px solid var(--celeste);outline-offset:3px}
+.cv-pausa{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.cv-pausa svg{width:15px;height:15px}
+@media (max-width:600px){
+  .cv-pista{height:clamp(360px,112vw,430px)}
+  .cv-item{width:68vw}
+  .cv-btn{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.cv-item{transition:none}}

@@ -137,3 +137,44 @@
   document.addEventListener('visibilitychange',function(){ if(document.hidden) clearInterval(t); else arrancar(); });
   estado(); arrancar();
 })();
+
+/* Carrusel "Conoce a nuestros Residentes" */
+(function(){
+  const cv=document.getElementById('cv'); if(!cv) return;
+  const items=[...cv.querySelectorAll('.cv-item')], n=items.length;
+  const pista=document.getElementById('cvPista'), puntos=document.getElementById('cvPuntos');
+  const estado=document.getElementById('cvEstado'), pausaBtn=document.getElementById('cvPausa');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let cur=0, timer=null, pausado=reduce, manual=false;
+  items.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir a la foto '+(i+1));b.onclick=()=>{ir(i);manual=true;parar()};puntos.appendChild(b)});
+  function pinta(){
+    items.forEach((it,i)=>{
+      let o=i-cur; if(o>n/2)o-=n; if(o<-n/2)o+=n;
+      const a=Math.abs(o), vis=a<=2;
+      it.style.setProperty('--o',vis?o:(o>0?3:-3));
+      it.style.setProperty('--a',Math.min(a,3));
+      it.classList.toggle('act',o===0);
+      it.style.visibility=vis?'visible':'hidden';
+      it.setAttribute('aria-hidden',o===0?'false':'true');
+    });
+    [...puntos.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur?'true':'false'));
+  }
+  function ir(i){cur=(i+n)%n;pinta();estado.textContent=items[cur].querySelector('img').alt+' ('+(cur+1)+' de '+n+')'}
+  function parar(){clearInterval(timer);timer=null}
+  function arranca(){parar();if(pausado||manual)return;timer=setInterval(()=>ir(cur+1),5000)}
+  function actualizaPausa(){pausaBtn.innerHTML='<i data-lucide="'+(pausado?'play':'pause')+'"></i>';pausaBtn.setAttribute('aria-label',pausado?'Reanudar el avance automático':'Pausar el avance automático');window.lucide&&lucide.createIcons()}
+  cv.querySelector('.cv-prev').onclick=()=>{ir(cur-1);manual=true;parar()};
+  cv.querySelector('.cv-next').onclick=()=>{ir(cur+1);manual=true;parar()};
+  pausaBtn.onclick=()=>{pausado=!pausado;manual=false;actualizaPausa();pausado?parar():arranca()};
+  items.forEach((it,i)=>it.addEventListener('click',()=>{if(i!==cur&&!moved){ir(i);manual=true;parar()}}));
+  cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ir(cur-1);manual=true;parar()}else if(e.key==='ArrowRight'){ir(cur+1);manual=true;parar()}});
+  cv.tabIndex=0;
+  let x0=null,moved=false;
+  pista.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false});
+  pista.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>8)moved=true});
+  const fin=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>45){ir(cur+(d<0?1:-1));manual=true;parar()}setTimeout(()=>moved=false,0)};
+  pista.addEventListener('pointerup',fin);pista.addEventListener('pointercancel',()=>{x0=null});
+  cv.addEventListener('mouseenter',parar);cv.addEventListener('mouseleave',arranca);
+  if('IntersectionObserver' in window){new IntersectionObserver(es=>es[0].isIntersecting?arranca():parar(),{threshold:.3}).observe(cv)}else arranca();
+  pinta();actualizaPausa();
+})();
