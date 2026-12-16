@@ -860,3 +860,12 @@ a.am-logo:hover,a.am-logo:focus-visible{filter:none;opacity:1;transform:translat
   .mini-cifras .num{font-size:2rem}
   .mini-cifras .lbl{font-size:.88rem}
 }
+.am-res img{width:220px;height:auto}
+@media (max-width:600px){.am-res img{width:165px}}
+@media (min-width:900px){
+  .am-vol img{height:132px}
+  .am-edu img{width:200px}
+  .am-mov img{width:212px}
+  .am-res img{width:200px}
+  .am-logos{gap:1.6rem clamp(1.6rem,3.4vw,2.8rem)}
+}
