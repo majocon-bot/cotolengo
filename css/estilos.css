@@ -959,3 +959,4 @@ p,li{max-width:70ch}
 .mini-cifras .num.txt{font-size:clamp(1.7rem,2.3vw,2.1rem)}
 .dos>*,.grid>*{min-width:0}
 .dato a,.dato span,.contacto a,footer a{overflow-wrap:anywhere}
+.in-feed{min-height:240px;margin:0 auto 1.8rem;text-align:left}
