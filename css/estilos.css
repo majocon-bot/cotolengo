@@ -960,3 +960,18 @@ p,li{max-width:70ch}
 .dos>*,.grid>*{min-width:0}
 .dato a,.dato span,.contacto a,footer a{overflow-wrap:anywhere}
 .in-feed{min-height:240px;margin:0 auto 1.8rem;text-align:left}
+
+/* ===== Cabecera: que el menú no se monte sobre el nombre (letra más grande) ===== */
+@media (min-width:1241px){
+  .topbar .c,.nav.c{width:min(1440px,95%)}
+  .menu a:not(.btn){padding:.6rem .5rem;font-size:.86rem}
+  .menu .btn{padding:.6rem 1rem;font-size:.9rem;margin-left:.3rem}
+}
+@media (min-width:1241px) and (max-width:1399px){
+  .marca .nombre{display:none}
+}
+@media (min-width:1400px) and (max-width:1700px){
+  .marca .nombre b{font-size:.9rem}
+  .marca .nombre small{font-size:.72rem}
+  .marca .nombre small.hnas{display:none}
+}
