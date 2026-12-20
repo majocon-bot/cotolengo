@@ -224,3 +224,15 @@
   v.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
   v.addEventListener("touchend",function(e){ if(x0===null) return; var d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>40) mostrar(i+(d<0?1:-1)); x0=null; });
 })();
+
+
+/* Botón "Compartir esta página" */
+(function(){
+  var bs=document.querySelectorAll("[data-compartir]"); if(!bs.length) return;
+  function aviso(m){ var t=document.getElementById("toast"); if(!t) return; t.querySelector("span").textContent=m; t.classList.add("ver"); clearTimeout(aviso.t); aviso.t=setTimeout(function(){ t.classList.remove("ver"); },2800); }
+  function copiar(u){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ aviso("Enlace copiado: ya puedes pegarlo donde quieras"); },function(){ aviso("Copia este enlace: "+u); }); } else aviso("Copia este enlace: "+u); }
+  [].forEach.call(bs,function(b){ b.addEventListener("click",function(){
+    var u=location.href.split("#")[0], d={title:document.title,text:"Pequeño Cottolengo Don Orione · Río Cuarto",url:u};
+    if(navigator.share){ navigator.share(d).catch(function(e){ if(e&&e.name!=="AbortError") copiar(u); }); } else copiar(u);
+  }); });
+})();
