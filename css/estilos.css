@@ -975,3 +975,9 @@ p,li{max-width:70ch}
   .marca .nombre small{font-size:.72rem}
   .marca .nombre small.hnas{display:none}
 }
+
+/* ===== Portada: el cuadro de texto no debe quedar cortado bajo el menú ===== */
+@media (min-width:601px){
+  .banner.unico{height:auto;min-height:max(min(78vh,680px),700px)}
+  .banner.unico .slide .c{padding-top:1.5rem;padding-bottom:7.5rem}
+}
