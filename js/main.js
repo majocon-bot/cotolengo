@@ -199,3 +199,28 @@
     document.getElementById('otras-formas').scrollIntoView({behavior:'smooth',block:'start'});
   });
 })();
+
+
+/* Visor de fotos (ventana con galería) */
+(function(){
+  var g=document.getElementById("galeria-navidad"); if(!g) return;
+  var items=[].slice.call(g.querySelectorAll(".gal-item")), pie=g.querySelector(".gal-pie"), i=0, abre=null, x0=null;
+  function mostrar(n){
+    i=(n+items.length)%items.length;
+    items.forEach(function(it,k){ it.hidden=(k!==i); });
+    var im=items[i].querySelector("img"); if(!im.src) im.src=im.dataset.src;
+    var sig=items[(i+1)%items.length].querySelector("img"); if(!sig.src) sig.src=sig.dataset.src;
+    pie.textContent="Foto "+(i+1)+" de "+items.length+" · "+im.alt;
+  }
+  function abrir(b){ abre=b; g.hidden=false; document.body.style.overflow="hidden"; mostrar(0); g.querySelector(".gal-cerrar").focus(); }
+  function cerrar(){ g.hidden=true; document.body.style.overflow=""; if(abre) abre.focus(); }
+  [].forEach.call(document.querySelectorAll("[data-galeria=navidad]"),function(b){ b.addEventListener("click",function(){ abrir(b); }); });
+  g.querySelector(".gal-cerrar").addEventListener("click",cerrar);
+  g.querySelector(".gal-ant").addEventListener("click",function(){ mostrar(i-1); });
+  g.querySelector(".gal-sig").addEventListener("click",function(){ mostrar(i+1); });
+  g.addEventListener("click",function(e){ if(e.target===g) cerrar(); });
+  document.addEventListener("keydown",function(e){ if(g.hidden) return; if(e.key==="Escape") cerrar(); else if(e.key==="ArrowLeft") mostrar(i-1); else if(e.key==="ArrowRight") mostrar(i+1); else if(e.key==="Tab"){ var f=g.querySelectorAll("button"); var p=f[0],u=f[f.length-1]; if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus()} else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus()} } });
+  var v=g.querySelector(".gal-fotos");
+  v.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  v.addEventListener("touchend",function(e){ if(x0===null) return; var d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>40) mostrar(i+(d<0?1:-1)); x0=null; });
+})();
